@@ -6,7 +6,13 @@ const tsParser = require('@typescript-eslint/parser')
 const typeAwareRuleTester = new RuleTester({
   languageOptions: {
     parser: tsParser,
-    parserOptions: { ecmaVersion: 2020, sourceType: 'module', ecmaFeatures: { jsx: true }, project: true },
+    parserOptions: {
+      ecmaVersion: 2020,
+      sourceType: 'module',
+      ecmaFeatures: { jsx: true },
+      tsconfigRootDir: path.resolve(__dirname, '../fixtures'),
+      project: './tsconfig.json',
+    },
   },
 })
 
