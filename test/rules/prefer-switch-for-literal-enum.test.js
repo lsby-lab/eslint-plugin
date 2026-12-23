@@ -12,6 +12,8 @@ const typeAwareRuleTester = new RuleTester({
       ecmaFeatures: { jsx: true },
       tsconfigRootDir: path.resolve(__dirname, '../fixtures'),
       project: './tsconfig.json',
+      // CI=true 时解析器默认从磁盘读取文件，会忽略用例传入的 code，因此关闭该推断
+      disallowAutomaticSingleRunInference: true,
     },
   },
 })
